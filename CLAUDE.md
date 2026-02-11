@@ -17,7 +17,21 @@ GovConBizSim is a business forecasting/simulation tool for entrepreneurs operati
 ## Repository Structure
 
 - `docs/` — Schema documentation (Excel workbook with entity definitions, relationships, lookups, reports)
-- `packages/database/` — SQL schema definitions
+- `packages/database/` — SQL schema and seed data (PostgreSQL/Supabase)
+- `apps/web/` — React frontend (Vite + TypeScript + Tailwind CSS v4)
+
+## Frontend (apps/web)
+
+```
+npm run dev      # Start dev server (localhost:5173)
+npm run build    # Type-check + production build
+```
+
+Requires `.env` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`).
+
+**Stack**: React 18, React Router v7, Tailwind CSS v4, @supabase/supabase-js. Uses `@/` path alias for `src/`.
+
+**Architecture**: `AuthContext` wraps the app with Supabase auth state. `ProtectedRoute` guards authenticated pages. `AppShell` provides sidebar + content layout via `<Outlet />`.
 
 ## Schema Reference
 

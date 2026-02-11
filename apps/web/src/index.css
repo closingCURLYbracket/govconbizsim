@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer components {
+  .input-field {
+    @apply block w-full rounded-md border border-gray-700 bg-gray-800 px-3 py-2 text-white placeholder-gray-500 focus:border-teal-500 focus:ring-1 focus:ring-teal-500 focus:outline-none;
+  }
+}
