@@ -1,0 +1,176 @@
+{
+  "file_name": "TechForward_Solutions_Import_Data",
+  "sheets": [
+    {
+      "name": "HOLDING_COMPANY",
+      "rows": [
+        ["holding_id", "name", "legal_name", "ein", "duns_number", "cage_code", "sam_uei", "fiscal_year_type", "default_currency", "accounting_basis", "default_mode"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "optional", "optional", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED"],
+        ["SLM_HOLDINGS", "SLM Holdings", "SLM Holdings, LLC", "12-3456789", "123456789", "1ABC2", "ABCD12345678", "Calendar", "USD", "Accrual", "GovCon"],
+        ["Unique ID, no spaces", "Display name", "Full legal name", "##-#######", "9 digits", "5 chars", "12 chars", "Calendar, Federal, or Custom", "USD, CAD, GBP, EUR, AUD", "Accrual or Cash", "GovCon or Commercial"],
+        ["TECHFORWARD_HOLD", "TechForward Holdings", "TechForward Holdings, LLC", "87-6543210", "987654321", "9TF88", "TECHFWD98765", "Calendar", "USD", "Accrual", "GovCon"]
+      ]
+    },
+    {
+      "name": "DIVISIONS",
+      "rows": [
+        ["division_id", "holding_id", "name", "type", "description"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional"],
+        ["VISTAGAN_GROUP", "SLM_HOLDINGS", "VISTAGAN Group", "Professional_Services", "GovCon consulting division"],
+        ["Unique ID", "Must match HOLDING_COMPANY", "Display name", "Services, Creative, Digital, Commerce, Experiences", "What this division does"],
+        ["DIV_TECHSERVICES", "TECHFORWARD_HOLD", "Technology Services", "Professional_Services", "Software development and IT consulting"]
+      ]
+    },
+    {
+      "name": "BUSINESS_UNITS",
+      "rows": [
+        ["unit_id", "division_id", "name", "dba_name", "legal_structure", "business_type", "mode", "naics_codes", "set_aside_status", "govcon_eligible", "founding_date", "status"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "optional", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "REQUIRED", "optional", "REQUIRED"],
+        ["VISTAGAN", "VISTAGAN_GROUP", "VISTAGAN", "VISTAGAN Consulting", "DBA", "Consulting", "GovCon", "541611, 541512", "8a, SDVOSB", "TRUE", "2020-01-15", "Active"],
+        ["Unique ID", "Must match DIVISIONS", "Display name", "Doing Business As", "DBA, LLC, Corp, S_Corp", "What it does", "GovCon or Commercial — LOCKED after first txn", "Comma-separated", "Comma-separated", "TRUE or FALSE", "YYYY-MM-DD", "Active, Dormant, Dissolved"],
+        ["TECHFORWARD", "DIV_TECHSERVICES", "TechForward Solutions", "TechForward", "LLC", "Software_Development", "GovCon", "541511,541512", "8a,Small_Business", "TRUE", "2022-03-01", "Active"]
+      ]
+    },
+    {
+      "name": "DEPARTMENTS",
+      "rows": [
+        ["department_id", "unit_id", "name", "function", "cost_type", "headcount_cap"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional"],
+        ["VIST_DELIVERY", "VISTAGAN", "Delivery", "Delivery", "Direct", "10"],
+        ["Unique ID", "Must match BUSINESS_UNITS", "Department name", "Delivery, BD, Finance, HR, Admin, R&D, Ops", "Direct or Indirect", "Max positions"],
+        ["TF_DELIVERY", "TECHFORWARD", "Engineering", "Delivery", "Direct", "12"],
+        ["TF_BD", "TECHFORWARD", "Business Development", "BD", "Indirect", "2"],
+        ["TF_FINANCE", "TECHFORWARD", "Finance & Admin", "Finance", "Indirect", "2"],
+        ["TF_EXEC", "TECHFORWARD", "Executive", "Admin", "Indirect", "1"]
+      ]
+    },
+    {
+      "name": "LABOR_CATEGORY",
+      "rows": [
+        ["lcat_id", "unit_id", "title", "description", "min_years_experience", "education_requirement", "clearance_required", "base_salary_low", "base_salary_high", "bill_rate_low", "bill_rate_high"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "optional", "optional", "optional", "optional", "optional", "optional"],
+        ["LCAT_SR_CONSULT", "VISTAGAN", "Senior Consultant", "5+ yrs exp, Bachelor's req", "5", "Bachelors", "Secret", "85000", "110000", "125", "175"],
+        ["Unique ID", "Must match BUSINESS_UNITS", "Billing role title", "Qualifications", "Minimum years", "None, HS, Bachelors, Masters, PhD", "None, Confidential, Secret, TS, TS_SCI", "Floor salary", "Ceiling salary", "Floor hourly rate", "Ceiling hourly rate"],
+        ["LCAT_SR_DEV", "TECHFORWARD", "Senior Software Developer", "5+ yrs software dev, Bachelor's preferred", "5", "Bachelors", "None", "95000", "125000", "135", "165"],
+        ["LCAT_DEV", "TECHFORWARD", "Software Developer", "2-4 yrs experience", "2", "Bachelors", "None", "70000", "90000", "95", "125"],
+        ["LCAT_PM", "TECHFORWARD", "Project Manager", "3+ yrs PM experience", "3", "Bachelors", "None", "85000", "110000", "115", "145"],
+        ["LCAT_QA", "TECHFORWARD", "QA Analyst", "Testing and quality assurance", "2", "Bachelors", "None", "65000", "85000", "85", "110"]
+      ]
+    },
+    {
+      "name": "ROLES",
+      "rows": [
+        ["role_id", "department_id", "lcat_id", "title", "level", "is_billable", "target_utilization", "standard_hours_per_year", "salary_band_min", "salary_band_max"],
+        ["REQUIRED", "REQUIRED", "optional", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "REQUIRED", "optional", "optional"],
+        ["VIST_SR_CONSULT", "VIST_DELIVERY", "LCAT_SR_CONSULT", "Senior Consultant", "Senior", "TRUE", "0.75", "2080", "85000", "110000"],
+        ["Unique ID", "Must match DEPARTMENTS", "Link to LABOR_CATEGORY (GovCon)", "Job title", "Staff, Senior, Lead, Manager, Director, VP, Exec", "TRUE or FALSE", "0-1 (75% = 0.75)", "Usually 2080", "Min salary", "Max salary"],
+        ["TF_CEO", "TF_EXEC", "", "Chief Executive Officer", "Exec", "FALSE", "0", "2080", "150000", "180000"],
+        ["TF_OPS_MGR", "TF_FINANCE", "", "Operations Manager", "Manager", "FALSE", "0", "2080", "75000", "95000"],
+        ["TF_SR_DEV", "TF_DELIVERY", "LCAT_SR_DEV", "Senior Developer", "Senior", "TRUE", "0.80", "2080", "95000", "125000"],
+        ["TF_DEV", "TF_DELIVERY", "LCAT_DEV", "Developer", "Staff", "TRUE", "0.85", "2080", "70000", "90000"],
+        ["TF_PM", "TF_DELIVERY", "LCAT_PM", "Project Manager", "Lead", "TRUE", "0.70", "2080", "85000", "110000"],
+        ["TF_QA", "TF_DELIVERY", "LCAT_QA", "QA Analyst", "Staff", "TRUE", "0.80", "2080", "65000", "85000"],
+        ["TF_BD_MGR", "TF_BD", "", "BD Manager", "Manager", "FALSE", "0", "2080", "80000", "100000"],
+        ["TF_ACCOUNTANT", "TF_FINANCE", "", "Staff Accountant", "Staff", "FALSE", "0", "2080", "55000", "70000"]
+      ]
+    },
+    {
+      "name": "PEOPLE",
+      "rows": [
+        ["person_id", "role_id", "employee_number", "first_name", "last_name", "email", "phone", "hire_date", "salary", "employment_type", "default_department_id", "manager_id", "clearance_level", "status", "birthday"],
+        ["REQUIRED", "REQUIRED", "optional", "REQUIRED", "REQUIRED", "optional", "optional", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "REQUIRED", "optional"],
+        ["P_001", "VIST_SR_CONSULT", "EMP001", "Jane", "Smith", "jane@vistagan.com", "410-555-1234", "2021-03-15", "95000", "W2_FT", "VIST_DELIVERY", "P_000", "Secret", "Active", "1985-06-15"],
+        ["Unique ID", "Must match ROLES", "Internal ID", "First name", "Last name", "Work email", "Work phone", "YYYY-MM-DD", "Annual base, no $ or commas", "W2_FT, W2_PT, 1099, Intern", "Must match DEPARTMENTS", "Must match another PEOPLE person_id", "None, Confidential, Secret, TS, TS_SCI", "Active, On_Leave, Terminated", "YYYY-MM-DD for birthday toast!"],
+        ["TF_P001", "TF_CEO", "TF001", "Marcus", "Williams", "marcus@techforward.io", "301-555-0101", "2022-03-01", "165000", "W2_FT", "TF_EXEC", "", "None", "Active", "1978-04-12"],
+        ["TF_P002", "TF_OPS_MGR", "TF002", "Sarah", "Chen", "sarah@techforward.io", "301-555-0102", "2022-05-15", "85000", "W2_FT", "TF_FINANCE", "TF_P001", "None", "Active", "1985-09-23"],
+        ["TF_P003", "TF_BD_MGR", "TF003", "David", "Thompson", "david@techforward.io", "301-555-0103", "2022-06-01", "90000", "W2_FT", "TF_BD", "TF_P001", "None", "Active", "1982-11-07"],
+        ["TF_P004", "TF_PM", "TF004", "Jennifer", "Rodriguez", "jennifer@techforward.io", "301-555-0104", "2022-08-10", "95000", "W2_FT", "TF_DELIVERY", "TF_P001", "None", "Active", "1987-03-15"],
+        ["TF_P005", "TF_SR_DEV", "TF005", "Ahmed", "Hassan", "ahmed@techforward.io", "301-555-0105", "2022-09-01", "110000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1986-07-22"],
+        ["TF_P006", "TF_SR_DEV", "TF006", "Emily", "Park", "emily@techforward.io", "301-555-0106", "2023-01-15", "105000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1988-12-03"],
+        ["TF_P007", "TF_DEV", "TF007", "Carlos", "Martinez", "carlos@techforward.io", "301-555-0107", "2023-03-20", "78000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1992-05-18"],
+        ["TF_P008", "TF_DEV", "TF008", "Aisha", "Johnson", "aisha@techforward.io", "301-555-0108", "2023-06-01", "75000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1993-08-25"],
+        ["TF_P009", "TF_DEV", "TF009", "Kevin", "Nguyen", "kevin@techforward.io", "301-555-0109", "2023-09-15", "80000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1991-02-14"],
+        ["TF_P010", "TF_DEV", "TF010", "Rachel", "Cohen", "rachel@techforward.io", "301-555-0110", "2024-01-08", "82000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1994-10-30"],
+        ["TF_P011", "TF_QA", "TF011", "Michael", "Brown", "michael@techforward.io", "301-555-0111", "2024-02-01", "72000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1990-06-08"],
+        ["TF_P012", "TF_QA", "TF012", "Lisa", "Patel", "lisa@techforward.io", "301-555-0112", "2024-05-15", "68000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1995-01-19"],
+        ["TF_P013", "TF_ACCOUNTANT", "TF013", "James", "Wilson", "james@techforward.io", "301-555-0113", "2024-07-01", "62000", "W2_FT", "TF_FINANCE", "TF_P002", "None", "Active", "1989-11-12"],
+        ["TF_P014", "TF_DEV", "TF014", "Sophia", "Lee", "sophia@techforward.io", "301-555-0114", "2025-01-20", "76000", "W2_FT", "TF_DELIVERY", "TF_P004", "None", "Active", "1996-04-05"],
+        ["TF_P015", "TF_DEV", "TF015", "Daniel", "Garcia", "daniel@techforward.io", "301-555-0115", "2025-09-01", "73000", "1099", "TF_DELIVERY", "TF_P004", "None", "Active", "1993-07-28"]
+      ]
+    },
+    {
+      "name": "CONTRACTS",
+      "rows": [
+        ["contract_id", "unit_id", "name", "contract_number", "contract_type", "vehicle_type", "customer_name", "start_date", "end_date", "total_value", "funded_value", "status", "win_probability", "payment_terms", "pm_person_id"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "optional", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "optional"],
+        ["CON_001", "VISTAGAN", "DOD IT Modernization", "W91234-24-C-0001", "T&M", "Prime", "Dept of Defense", "2024-01-01", "2024-12-31", "5000000", "1200000", "Active", "0.60", "Net 30", "P_005"],
+        ["Unique ID", "Must match BUSINESS_UNITS", "Contract name", "Official number", "FFP, T&M, Cost_Plus, CPFF, IDIQ", "Prime, Sub, IDIQ, GWAC, BPA, GSA", "Customer/Agency", "YYYY-MM-DD", "YYYY-MM-DD", "Full value, no $ or commas", "Currently obligated", "Pursuit, Proposal, Active, Completed", "For pipeline: 0-1", "Payment timing", "Must match PEOPLE"],
+        ["TF_CON001", "TECHFORWARD", "GSA Enterprise Portal", "GS-35F-0234K", "T&M", "GSA", "General Services Administration", "2024-10-01", "2025-09-30", "850000", "850000", "Active", "", "Net 30", "TF_P004"],
+        ["TF_CON002", "TECHFORWARD", "VA Mobile App Development", "36C10B24C0045", "FFP", "Prime", "Department of Veterans Affairs", "2025-01-15", "2025-12-31", "450000", "450000", "Active", "", "Net 30", "TF_P004"],
+        ["TF_CON003", "TECHFORWARD", "FinServe SaaS Platform", "", "T&M", "Direct", "FinServe Corp", "2024-06-01", "2026-05-31", "180000", "90000", "Active", "", "Net 15", "TF_P004"]
+      ]
+    },
+    {
+      "name": "PROJECTS",
+      "rows": [
+        ["project_id", "contract_id", "unit_id", "wbs_code", "name", "project_type", "start_date", "end_date", "budget", "status", "manager_id"],
+        ["REQUIRED", "optional", "REQUIRED", "optional", "REQUIRED", "REQUIRED", "optional", "optional", "optional", "REQUIRED", "optional"],
+        ["PRJ_001", "CON_001", "VISTAGAN", "1.1.2", "Phase 1 - Discovery", "Billable", "2024-01-15", "2024-03-31", "250000", "Active", "P_003"],
+        ["Unique ID", "Must match CONTRACTS (null for internal)", "Must match BUSINESS_UNITS", "Work breakdown code", "Project name", "Billable, Internal, R&D, B&P", "YYYY-MM-DD", "YYYY-MM-DD", "Project budget", "Planning, Active, Completed, Cancelled", "Must match PEOPLE"],
+        ["TF_PRJ001", "TF_CON001", "TECHFORWARD", "1.0", "Portal Backend Development", "Billable", "2024-10-01", "2025-03-31", "400000", "Active", "TF_P004"],
+        ["TF_PRJ002", "TF_CON001", "TECHFORWARD", "2.0", "Portal Frontend & UX", "Billable", "2025-01-01", "2025-06-30", "300000", "Active", "TF_P004"],
+        ["TF_PRJ003", "TF_CON002", "TECHFORWARD", "1.0", "VA Mobile App MVP", "Billable", "2025-01-15", "2025-12-31", "450000", "Active", "TF_P004"],
+        ["TF_PRJ004", "TF_CON003", "TECHFORWARD", "", "FinServe Phase 2", "Billable", "2024-06-01", "2026-05-31", "180000", "Active", "TF_P004"],
+        ["TF_PRJ005", "", "TECHFORWARD", "", "Internal DevOps Upgrade", "Internal", "2025-08-01", "2025-12-31", "25000", "Planning", "TF_P005"]
+      ]
+    },
+    {
+      "name": "CHART_OF_ACCOUNTS",
+      "rows": [
+        ["account_id", "unit_id", "account_number", "name", "type", "subtype", "is_allowable", "normal_balance"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "REQUIRED", "REQUIRED"],
+        ["VIST_1000", "VISTAGAN", "1000", "Cash - Operating", "Asset", "Cash", "TRUE", "Debit"],
+        ["Unique ID", "Must match BUSINESS_UNITS", "GL account number", "Account name", "Asset, Liability, Equity, Revenue, Expense", "Cash, AR, AP, Direct_Labor, etc.", "TRUE or FALSE (FAR 31)", "Debit or Credit"],
+        ["TF_1000", "TECHFORWARD", "1000", "Cash - Operating", "Asset", "Cash", "TRUE", "Debit"],
+        ["TF_1100", "TECHFORWARD", "1100", "Accounts Receivable", "Asset", "AR", "TRUE", "Debit"],
+        ["TF_1200", "TECHFORWARD", "1200", "Unbilled Receivables", "Asset", "AR", "TRUE", "Debit"],
+        ["TF_1400", "TECHFORWARD", "1400", "Equipment", "Asset", "Fixed_Assets", "TRUE", "Debit"],
+        ["TF_1500", "TECHFORWARD", "1500", "Accumulated Depreciation", "Asset", "Fixed_Assets", "TRUE", "Credit"],
+        ["TF_2000", "TECHFORWARD", "2000", "Accounts Payable", "Liability", "AP", "TRUE", "Credit"],
+        ["TF_2100", "TECHFORWARD", "2100", "Accrued Payroll", "Liability", "Payroll", "TRUE", "Credit"],
+        ["TF_2200", "TECHFORWARD", "2200", "Payroll Taxes Payable", "Liability", "Payroll", "TRUE", "Credit"],
+        ["TF_3000", "TECHFORWARD", "3000", "Owner's Equity", "Equity", "Capital", "TRUE", "Credit"],
+        ["TF_3100", "TECHFORWARD", "3100", "Retained Earnings", "Equity", "Retained_Earnings", "TRUE", "Credit"],
+        ["TF_4000", "TECHFORWARD", "4000", "GovCon Contract Revenue", "Revenue", "Contract_Revenue", "TRUE", "Credit"],
+        ["TF_4100", "TECHFORWARD", "4100", "Commercial Revenue", "Revenue", "Sales", "TRUE", "Credit"],
+        ["TF_5000", "TECHFORWARD", "5000", "Direct Labor", "Expense", "Direct_Labor", "TRUE", "Debit"],
+        ["TF_5100", "TECHFORWARD", "5100", "Fringe Benefits - Direct", "Expense", "Fringe", "TRUE", "Debit"],
+        ["TF_5200", "TECHFORWARD", "5200", "Subcontractor Costs", "Expense", "Subcontractors", "TRUE", "Debit"],
+        ["TF_5300", "TECHFORWARD", "5300", "Materials & Supplies - Direct", "Expense", "Materials", "TRUE", "Debit"],
+        ["TF_6000", "TECHFORWARD", "6000", "Indirect Labor", "Expense", "Indirect_Labor", "TRUE", "Debit"],
+        ["TF_6100", "TECHFORWARD", "6100", "Fringe Benefits - Indirect", "Expense", "Fringe", "TRUE", "Debit"],
+        ["TF_6200", "TECHFORWARD", "6200", "Rent - Office", "Expense", "Facilities", "TRUE", "Debit"],
+        ["TF_6300", "TECHFORWARD", "6300", "Utilities", "Expense", "Facilities", "TRUE", "Debit"],
+        ["TF_6400", "TECHFORWARD", "6400", "Insurance", "Expense", "Insurance", "TRUE", "Debit"],
+        ["TF_6500", "TECHFORWARD", "6500", "Professional Services", "Expense", "Services", "TRUE", "Debit"],
+        ["TF_6600", "TECHFORWARD", "6600", "Marketing & Advertising", "Expense", "Marketing", "TRUE", "Debit"],
+        ["TF_6700", "TECHFORWARD", "6700", "Travel & Entertainment", "Expense", "Travel", "FALSE", "Debit"],
+        ["TF_6800", "TECHFORWARD", "6800", "Software Subscriptions", "Expense", "Technology", "TRUE", "Debit"]
+      ]
+    },
+    {
+      "name": "VENDORS",
+      "rows": [
+        ["vendor_id", "unit_id", "name", "vendor_type", "tax_id", "contact_name", "contact_email", "contact_phone", "payment_terms", "set_aside_status"],
+        ["REQUIRED", "REQUIRED", "REQUIRED", "REQUIRED", "optional", "optional", "optional", "optional", "optional", "optional"],
+        ["VEN_001", "VISTAGAN", "Acme Software Inc.", "Supplier", "98-7654321", "John Vendor", "john@acme.com", "206-555-1234", "Net 30", "Small_Business"],
+        ["Unique ID", "Must match BUSINESS_UNITS", "Vendor name", "Supplier, Subcontractor, Consultant", "For 1099", "Primary contact", "Email", "Phone", "Payment terms", "For GovCon flow-down"],
+        ["TF_VEN001", "TECHFORWARD", "CloudHost Solutions", "Supplier", "77-8899001", "Tom Richards", "tom@cloudhost.com", "202-555-3001", "Net 30", ""],
+        ["TF_VEN002", "TECHFORWARD", "DevCorp Subcontractors", "Subcontractor", "88-9900112", "Angela Foster", "angela@devcorp.com", "703-555-4002", "Net 30", "Small_Business"],
+        ["TF_VEN003", "TECHFORWARD", "Miller & Associates CPA", "Consultant", "99-0011223", "Robert Miller", "rmiller@millercpa.com", "410-555-7003", "Net 15", ""],
+        ["TF_VEN004", "TECHFORWARD", "SecureIT Consulting", "Consultant", "66-7788990", "Diana Chen", "diana@secureit.com", "301-555-8004", "Net 30", "WOSB"],
+        ["TF_VEN005", "TECHFORWARD", "Office Depot", "Supplier", "55-6677889", "Sales Desk", "sales@officedepot.com", "800-555-9005", "Due on Receipt", ""]
+      ]
+    }
+  ]
+}
